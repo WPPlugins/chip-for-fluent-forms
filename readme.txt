@@ -2,8 +2,8 @@
 Contributors: chipasia, wanzulnet
 Tags: chip
 Requires at least: 6.1
-Tested up to: 6.9
-Stable tag: 1.1.2
+Tested up to: 7.1
+Stable tag: 1.1.3
 Requires PHP: 7.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -31,8 +31,19 @@ This plugin will enable your Fluent Forms Pro to be integrated with CHIP as per 
 
 == Changelog ==
 
-= 1.1.2 2025-05-05 =
-* Fixed - Fixed issue with load_textdomain.
+= 1.1.3 2026-09-24 =
+* Added   - DuitNow QR (dnqr) support alongside the legacy duitnow_qr, exposed as a single DuitNow QR option that resolves to whichever identifier your brand supports.
+* Added   - ShopeePay is stored as shopee_pay, with an existing razer_shopeepay value migrated automatically.
+* Added   - Crypto Coin payment method option.
+* Added   - Payment method availability is now looked up with the order amount, so methods with a minimum amount are no longer hidden.
+* Added   - Payment Notes setting, so a note from the form can be attached to the purchase in the CHIP dashboard.
+* Fixed   - Purchases were rejected by CHIP with "due cannot be in the past" whenever the Timing setting was left empty, so the form could not be paid. The due limit is now omitted when it is not configured.
+* Fixed   - A failed CHIP API call during payment surfaced as a fatal error instead of a message the payer could act on. Every API response is now checked before it is read.
+* Fixed   - A form with its own Brand ID and Secret Key used the account configured first, so payments for that form could be created on the wrong account.
+* Fixed   - Refund synchronization registered its webhook on the global account even when the form had its own credentials, so refunds on those forms were never verified.
+* Fixed   - Saving settings could drop the webhook registered for the global account, and a form without a public key stopped every remaining form from being processed.
+* Changed - The bundled settings framework was replaced with our own. Your saved settings are kept exactly as they were, so nothing needs to be reconfigured.
+* Fixed   - Changing settings from a crafted link is no longer possible, and saving settings now also checks that the user is allowed to manage the site.
 
 [See changelog for all versions](https://raw.githubusercontent.com/CHIPAsia/chip-for-fluent-forms/main/changelog.txt).
 

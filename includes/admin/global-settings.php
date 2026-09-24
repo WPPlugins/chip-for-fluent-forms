@@ -1,10 +1,19 @@
 <?php
+/**
+ * Global CHIP settings fields.
+ *
+ * @package CHIPForFluentForms
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 $slug = FF_CHIP_FSLUG;
 
 $ff_module_settings = get_option( '__fluentform_payment_module_settings' );
 
-CSF_Setup::createOptions(
+CHIP_FF_Settings::createOptions(
 	$slug,
 	array(
 		'framework_title' => __( 'CHIP for Fluent Forms', 'chip-for-fluent-forms' ),
@@ -13,6 +22,7 @@ CSF_Setup::createOptions(
 		'menu_slug'       => 'chip-for-fluent-forms',
 		'menu_type'       => 'submenu',
 		'menu_parent'     => 'fluent_forms',
+		/* translators: %s: plugin version */
 		'footer_text'     => sprintf( __( 'CHIP for Fluent Forms %s', 'chip-for-fluent-forms' ), FF_CHIP_MODULE_VERSION ),
 		'theme'           => 'light',
 	)
@@ -22,8 +32,9 @@ $credentials_global_fields = array(
 	array(
 		'type'    => 'notice',
 		'style'   => 'danger',
+		/* translators: 1: opening link tag, 2: closing link tag */
 		'content' => sprintf( __( 'The default currency is set to non compatible currencies! %1$sClick here%2$s to update currency configuration.', 'chip-for-fluent-forms' ), '<a target=_blank href=' . admin_url( 'admin.php?page=fluent_forms_settings&component=payment_settings#/' ) . ' >', '</a>' ),
-		'class'   => $ff_module_settings['currency'] == 'MYR' ? 'hidden' : '',
+		'class'   => 'MYR' === $ff_module_settings['currency'] ? 'hidden' : '',
 	),
 	array(
 		'type'    => 'subheading',
@@ -84,7 +95,7 @@ $miscellaneous_global_fields = array(
 		'default'     => '60',
 		'placeholder' => '60',
 		'dependency'  => array( array( 'due-strict', '==', 'true' ) ),
-		'validate'    => 'csf_validate_numeric',
+		'validate'    => 'chip_ff_validate_numeric',
 	),
 	array(
 		'id'    => 'payment-method-whitelist',
@@ -118,6 +129,22 @@ $miscellaneous_global_fields = array(
 		'dependency' => array( array( 'payment-method-whitelist', '==', 'true' ) ),
 	),
 	array(
+		'id'         => 'payment-method-shopee',
+		'type'       => 'switcher',
+		'title'      => __( 'Enable Shopee Pay', 'chip-for-fluent-forms' ),
+		'desc'       => __( 'To enable Shopee Pay payment method.', 'chip-for-fluent-forms' ),
+		'help'       => __( 'Whether to enable Shopee Pay payment method.', 'chip-for-fluent-forms' ),
+		'dependency' => array( array( 'payment-method-whitelist', '==', 'true' ) ),
+	),
+	array(
+		'id'         => 'payment-method-crypto',
+		'type'       => 'switcher',
+		'title'      => __( 'Enable Crypto Coin', 'chip-for-fluent-forms' ),
+		'desc'       => __( 'To enable Crypto Coin payment method.', 'chip-for-fluent-forms' ),
+		'help'       => __( 'Whether to enable Crypto Coin payment method.', 'chip-for-fluent-forms' ),
+		'dependency' => array( array( 'payment-method-whitelist', '==', 'true' ) ),
+	),
+	array(
 		'id'         => 'payment-method-card',
 		'type'       => 'switcher',
 		'title'      => __( 'Enable Card', 'chip-for-fluent-forms' ),
@@ -141,7 +168,7 @@ $refund_global_fields = array(
 	),
 );
 
-CSF_Setup::createSection(
+CHIP_FF_Settings::createSection(
 	$slug,
 	array(
 		'id'    => 'global-configuration',
@@ -150,7 +177,7 @@ CSF_Setup::createSection(
 	)
 );
 
-CSF_Setup::createSection(
+CHIP_FF_Settings::createSection(
 	$slug,
 	array(
 		'parent'      => 'global-configuration',
@@ -161,7 +188,7 @@ CSF_Setup::createSection(
 	)
 );
 
-CSF_Setup::createSection(
+CHIP_FF_Settings::createSection(
 	$slug,
 	array(
 		'parent'      => 'global-configuration',
@@ -172,7 +199,7 @@ CSF_Setup::createSection(
 	)
 );
 
-CSF_Setup::createSection(
+CHIP_FF_Settings::createSection(
 	$slug,
 	array(
 		'parent'      => 'global-configuration',

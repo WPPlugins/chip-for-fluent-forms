@@ -1,6 +1,22 @@
 <?php
+/**
+ * Per-form CHIP settings fields.
+ *
+ * @package CHIPForFluentForms
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 $slug = FF_CHIP_FSLUG;
+
+/**
+ * Builds the CHIP settings fields for a single Fluent Forms form.
+ *
+ * @param object $form The Fluent Forms form row.
+ * @return array
+ */
 function ff_chip_form_fields( $form ) {
 
 	$form_fields = array(
@@ -8,7 +24,9 @@ function ff_chip_form_fields( $form ) {
 			'id'    => 'form-customize-' . $form->id,
 			'type'  => 'switcher',
 			'title' => sprintf( __( 'Customization', 'chip-for-fluent-forms' ) ),
+			/* translators: 1: Form ID, 2: Form Title. */
 			'desc'  => sprintf( __( 'Form ID: <strong>#%1$s</strong>. Form Title: <strong>%2$s</strong>', 'chip-for-fluent-forms' ), $form->id, $form->title ),
+			/* translators: %s: Form ID. */
 			'help'  => sprintf( __( 'This to enable customization per form-basis for form: #%s', 'chip-for-fluent-forms' ), $form->id ),
 		),
 		array(
@@ -68,7 +86,7 @@ function ff_chip_form_fields( $form ) {
 			'default'     => '60',
 			'placeholder' => '60',
 			'dependency'  => array( array( 'due-strict-' . $form->id, '==', 'true' ), array( 'form-customize-' . $form->id, '==', 'true' ) ),
-			'validate'    => 'csf_validate_numeric',
+			'validate'    => 'chip_ff_validate_numeric',
 		),
 		array(
 			'id'         => 'payment-method-whitelist-' . $form->id,
@@ -103,6 +121,22 @@ function ff_chip_form_fields( $form ) {
 			'dependency' => array( array( 'payment-method-whitelist-' . $form->id, '==', 'true' ) ),
 		),
 		array(
+			'id'         => 'payment-method-shopee-' . $form->id,
+			'type'       => 'switcher',
+			'title'      => __( 'Enable Shopee Pay', 'chip-for-fluent-forms' ),
+			'desc'       => __( 'To enable Shopee Pay payment method.', 'chip-for-fluent-forms' ),
+			'help'       => __( 'Whether to enable Shopee Pay payment method.', 'chip-for-fluent-forms' ),
+			'dependency' => array( array( 'payment-method-whitelist-' . $form->id, '==', 'true' ) ),
+		),
+		array(
+			'id'         => 'payment-method-crypto-' . $form->id,
+			'type'       => 'switcher',
+			'title'      => __( 'Enable Crypto Coin', 'chip-for-fluent-forms' ),
+			'desc'       => __( 'To enable Crypto Coin payment method.', 'chip-for-fluent-forms' ),
+			'help'       => __( 'Whether to enable Crypto Coin payment method.', 'chip-for-fluent-forms' ),
+			'dependency' => array( array( 'payment-method-whitelist-' . $form->id, '==', 'true' ) ),
+		),
+		array(
 			'id'         => 'payment-method-card-' . $form->id,
 			'type'       => 'switcher',
 			'title'      => __( 'Enable Card', 'chip-for-fluent-forms' ),
@@ -130,7 +164,7 @@ function ff_chip_form_fields( $form ) {
 	return $form_fields;
 }
 
-CSF_Setup::createSection(
+CHIP_FF_Settings::createSection(
 	$slug,
 	array(
 		'id'    => 'form-configuration',
@@ -151,12 +185,14 @@ if ( function_exists( 'wpFluent' ) ) {
 
 foreach ( $all_forms_query as $form ) {
 
-	CSF_Setup::createSection(
+	CHIP_FF_Settings::createSection(
 		$slug,
 		array(
 			'parent'      => 'form-configuration',
 			'id'          => 'form-id-' . $form->id,
+			/* translators: 1: Form ID, 2: Form Title. */
 			'title'       => sprintf( __( 'Form #%1$s - %2$s', 'chip-for-fluent-forms' ), $form->id, substr( $form->title, 0, 15 ) ),
+			/* translators: 1: Form ID, 2: Form Title. */
 			'description' => sprintf( __( 'Configuration for Form #%1$s - %2$s', 'chip-for-fluent-forms' ), $form->id, $form->title ),
 			'fields'      => ff_chip_form_fields( $form ),
 		)

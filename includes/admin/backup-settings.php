@@ -1,8 +1,17 @@
 <?php
+/**
+ * Registers the backup and restore settings section.
+ *
+ * @package CHIPForFluentForms
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 $slug = FF_CHIP_FSLUG;
 
-CSF_Setup::createSection(
+CHIP_FF_Settings::createSection(
 	$slug,
 	array(
 		'id'          => 'backup-restore',
